@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import { getAllContacts, getContactById } from '../services/contacts.js';
 
 export const getContactsController = async (req, res) => {
@@ -12,12 +13,15 @@ export const getContactsController = async (req, res) => {
 
 export const getContactByIdController = async (req, res) => {
   const { contactId } = req.params;
+
+  if (!mongoose.isValidObjectId(contactId)) {
+    return res.status(404).json({ message: 'Contact not found' });
+  }
+
   const contact = await getContactById(contactId);
 
   if (!contact) {
-    return res.status(404).json({
-      message: 'Contact not found',
-    });
+    return res.status(404).json({ message: 'Contact not found' });
   }
 
   res.status(200).json({
