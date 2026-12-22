@@ -1,5 +1,4 @@
 import createHttpError from 'http-errors';
-import mongoose from 'mongoose';
 import {
   getAllContacts,
   getContactById,
@@ -7,15 +6,22 @@ import {
   updateContact,
   deleteContact,
 } from '../services/contacts.js';
-
-const checkId = (contactId) => {
-  if (!mongoose.isValidObjectId(contactId)) {
-    throw createHttpError(404, 'Contact not found');
-  }
-};
+import { parsePaginationParams } from '../utils/parsePaginationParams.js';
+import { parseSortParams } from '../utils/parseSortParams.js';
+import { parseFilterParams } from '../utils/parseFilterParams.js';
 
 export const getContactsController = async (req, res) => {
-  const contacts = await getAllContacts();
+  const { page, perPage } = parsePaginationParams(req.query);
+  const { sortBy, sortOrder } = parseSortParams(req.query);
+  const filter = parseFilterParams(req.query);
+
+  const contacts = await getAllContacts({
+    page,
+    perPage,
+    sortBy,
+    sortOrder,
+    filter,
+  });
 
   res.status(200).json({
     status: 200,
@@ -26,7 +32,6 @@ export const getContactsController = async (req, res) => {
 
 export const getContactByIdController = async (req, res) => {
   const { contactId } = req.params;
-  checkId(contactId);
 
   const contact = await getContactById(contactId);
 
@@ -53,7 +58,6 @@ export const createContactController = async (req, res) => {
 
 export const patchContactController = async (req, res) => {
   const { contactId } = req.params;
-  checkId(contactId);
 
   const contact = await updateContact(contactId, req.body);
 
@@ -70,7 +74,6 @@ export const patchContactController = async (req, res) => {
 
 export const deleteContactController = async (req, res) => {
   const { contactId } = req.params;
-  checkId(contactId);
 
   const contact = await deleteContact(contactId);
 
