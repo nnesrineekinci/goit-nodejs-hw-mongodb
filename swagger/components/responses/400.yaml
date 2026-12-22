@@ -1,0 +1,28 @@
+description: Bad request (validation error or invalid id)
+content:
+  application/json:
+    schema:
+      type: object
+      required:
+        - status
+        - message
+      properties:
+        status:
+          type: integer
+          example: 400
+        message:
+          type: string
+          example: Bad Request
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              message:
+                type: string
+                example: '"phoneNumber" is required'
+              path:
+                type: array
+                items:
+                  type: string
+                example: ['phoneNumber']

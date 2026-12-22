@@ -1,3 +1,4 @@
+import { swaggerDocs } from './middlewares/swaggerDocs.js';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -26,6 +27,7 @@ export const setupServer = () => {
   app.use(authRouter);
   app.use(contactsRouter);
 
+  app.use('/api-docs', swaggerDocs());
   app.use(notFoundHandler);
   app.use(errorHandler);
 

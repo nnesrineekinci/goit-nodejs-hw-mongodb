@@ -1,0 +1,67 @@
+tags:
+  - Contacts
+summary: Create contact
+operationId: createContact
+description: Create a contact for the logged in user. A photo can be uploaded as a file.
+security:
+  - bearerAuth: []
+requestBody:
+  required: true
+  content:
+    multipart/form-data:
+      schema:
+        type: object
+        required:
+          - name
+          - phoneNumber
+          - contactType
+        properties:
+          name:
+            description: Contact name
+            type: string
+            example: John Doe
+          phoneNumber:
+            description: Contact phone number
+            type: string
+            example: '+380000000001'
+          email:
+            description: Contact email
+            type: string
+            example: john@example.com
+          isFavourite:
+            description: Is the contact a favourite
+            type: boolean
+            example: false
+          contactType:
+            description: Contact type
+            type: string
+            enum: ['work', 'home', 'personal']
+            example: personal
+          photo:
+            description: Contact photo file
+            type: string
+            format: binary
+responses:
+  '201':
+    description: Contact created
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - status
+            - message
+            - data
+          properties:
+            status:
+              type: integer
+              example: 201
+            message:
+              type: string
+              example: Successfully created a contact!
+            data:
+              $ref: ../../components/schemas/contact.yaml
+  '400':
+    $ref: ../../components/responses/400.yaml
+  '401':
+    $ref: ../../components/responses/401.yaml

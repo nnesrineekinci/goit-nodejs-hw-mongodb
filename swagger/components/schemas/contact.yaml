@@ -1,0 +1,51 @@
+type: object
+required:
+  - _id
+  - name
+  - phoneNumber
+  - contactType
+  - userId
+properties:
+  _id:
+    description: Contact id
+    type: string
+    example: 65e4decdd286b30065d54af9
+  name:
+    description: Contact name
+    type: string
+    example: John Doe
+  phoneNumber:
+    description: Contact phone number
+    type: string
+    example: '+380000000001'
+  email:
+    description: Contact email
+    type: string
+    example: john@example.com
+  isFavourite:
+    description: Is the contact a favourite
+    type: boolean
+    default: false
+    example: false
+  contactType:
+    description: Contact type
+    type: string
+    enum: ['work', 'home', 'personal']
+    default: personal
+    example: personal
+  userId:
+    description: Id of the contact owner
+    type: string
+    example: 65e4decdd286b30065d54af0
+  photo:
+    description: Link to the contact photo
+    type: string
+    example: https://res.cloudinary.com/demo/image/upload/contacts/photo.png
+  createdAt:
+    type: string
+    format: date-time
+    example: '2026-12-22T12:55:34.531Z'
+  updatedAt:
+    type: string
+    format: date-time
+    example: '2026-12-22T12:55:34.531Z'
