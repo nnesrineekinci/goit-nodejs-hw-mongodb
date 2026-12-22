@@ -9,6 +9,7 @@ import {
 import { parsePaginationParams } from '../utils/parsePaginationParams.js';
 import { parseSortParams } from '../utils/parseSortParams.js';
 import { parseFilterParams } from '../utils/parseFilterParams.js';
+import { saveFileToCloudinary } from '../utils/saveFileToCloudinary.js';
 
 export const getContactsController = async (req, res) => {
   const { page, perPage } = parsePaginationParams(req.query);
@@ -48,7 +49,17 @@ export const getContactByIdController = async (req, res) => {
 };
 
 export const createContactController = async (req, res) => {
-  const contact = await createContact({ ...req.body, userId: req.user._id });
+  let photoUrl;
+
+  if (req.file) {
+    photoUrl = await saveFileToCloudinary(req.file.buffer);
+  }
+
+  const contact = await createContact({
+    ...req.body,
+    userId: req.user._id,
+    photo: photoUrl,
+  });
 
   res.status(201).json({
     status: 201,
@@ -59,8 +70,13 @@ export const createContactController = async (req, res) => {
 
 export const patchContactController = async (req, res) => {
   const { contactId } = req.params;
+  const payload = { ...req.body };
 
-  const contact = await updateContact(contactId, req.user._id, req.body);
+  if (req.file) {
+    payload.photo = await saveFileToCloudinary(req.file.buffer);
+  }
+
+  const contact = await updateContact(contactId, req.user._id, payload);
 
   if (!contact) {
     throw createHttpError(404, 'Contact not found');
